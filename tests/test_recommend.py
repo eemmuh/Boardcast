@@ -55,6 +55,12 @@ class RecommendTests(unittest.TestCase):
         result = recommend(rider, "powder")
         self.assertTrue(any(pick.shape == "directional" for pick in result.picks))
 
+    def test_beginner_summary_matches_soft_board(self):
+        rider = Rider(173, 68, 27, "beginner", "park")
+        result = recommend(rider, "ice")
+        self.assertIn("soft flex", result.board_type)
+        self.assertNotIn("medium-stiff", result.summary)
+
     def test_target_length_shortens_for_beginners(self):
         beginner = Rider(178, 75, 28, "beginner", "all-mountain")
         expert = Rider(178, 75, 28, "expert", "all-mountain")

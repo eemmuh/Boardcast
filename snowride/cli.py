@@ -13,7 +13,7 @@ BOOT_SYSTEMS = ("us-mens", "us-womens", "mondo")
 def main() -> None:
     try:
         run()
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, EOFError):
         print("\nCancelled.")
         raise SystemExit(130) from None
     except (ApiError, ValueError) as exc:

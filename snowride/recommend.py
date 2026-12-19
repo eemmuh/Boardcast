@@ -251,17 +251,13 @@ def _board_type(rider: Rider, condition: str, pick: BoardPick) -> str:
     else:
         base = "all-mountain"
 
-    if condition == "ice":
-        return f"{base}, camber, medium-stiff"
-    if condition == "spring":
-        return f"{base}, forgiving flex"
-    if condition == "windy":
-        return f"{base}, stable flex"
-    if pick.profile == "camber":
-        return f"{base}, camber"
-    if pick.profile in {"rocker", "hybrid", "flat"}:
-        return f"{base}, {pick.profile}"
-    return base
+    if pick.flex <= 4:
+        flex = "soft"
+    elif pick.flex <= 6:
+        flex = "medium"
+    else:
+        flex = "stiff"
+    return f"{base}, {pick.profile}, {flex} flex"
 
 
 def _summary(
