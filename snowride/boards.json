@@ -1,0 +1,211 @@
+[
+  {
+    "id": "burton-instigator",
+    "brand": "Burton",
+    "model": "Instigator",
+    "styles": ["all-mountain", "park"],
+    "skills": ["beginner", "intermediate"],
+    "flex": 3,
+    "profile": "flat",
+    "shape": "twin",
+    "sizes": [
+      {"length_cm": 145, "wide": false, "waist_mm": 245, "weight_min_kg": 45, "weight_max_kg": 68},
+      {"length_cm": 150, "wide": false, "waist_mm": 248, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 155, "wide": false, "waist_mm": 252, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 155, "wide": true, "waist_mm": 260, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 68, "weight_max_kg": 100}
+    ]
+  },
+  {
+    "id": "burton-custom-flying-v",
+    "brand": "Burton",
+    "model": "Custom Flying V",
+    "styles": ["all-mountain"],
+    "skills": ["beginner", "intermediate", "advanced"],
+    "flex": 5,
+    "profile": "hybrid",
+    "shape": "directional-twin",
+    "sizes": [
+      {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 156, "wide": false, "waist_mm": 252, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 158, "wide": true, "waist_mm": 262, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 162, "wide": false, "waist_mm": 256, "weight_min_kg": 82, "weight_max_kg": 118}
+    ]
+  },
+  {
+    "id": "burton-custom",
+    "brand": "Burton",
+    "model": "Custom",
+    "styles": ["all-mountain"],
+    "skills": ["intermediate", "advanced", "expert"],
+    "flex": 6,
+    "profile": "camber",
+    "shape": "directional-twin",
+    "sizes": [
+      {"length_cm": 150, "wide": false, "waist_mm": 248, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 156, "wide": false, "waist_mm": 252, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 158, "wide": true, "waist_mm": 262, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 162, "wide": false, "waist_mm": 256, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 162, "wide": true, "waist_mm": 264, "weight_min_kg": 82, "weight_max_kg": 118}
+    ]
+  },
+  {
+    "id": "burton-feelgood",
+    "brand": "Burton",
+    "model": "Feelgood",
+    "styles": ["all-mountain"],
+    "skills": ["intermediate", "advanced"],
+    "flex": 5,
+    "profile": "camber",
+    "shape": "directional-twin",
+    "sizes": [
+      {"length_cm": 142, "wide": false, "waist_mm": 238, "weight_min_kg": 45, "weight_max_kg": 68},
+      {"length_cm": 146, "wide": false, "waist_mm": 240, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 149, "wide": false, "waist_mm": 242, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 152, "wide": false, "waist_mm": 244, "weight_min_kg": 68, "weight_max_kg": 91}
+    ]
+  },
+  {
+    "id": "capita-doa",
+    "brand": "CAPiTA",
+    "model": "DOA",
+    "styles": ["park", "all-mountain"],
+    "skills": ["intermediate", "advanced", "expert"],
+    "flex": 5,
+    "profile": "camber",
+    "shape": "twin",
+    "sizes": [
+      {"length_cm": 152, "wide": false, "waist_mm": 248, "weight_min_kg": 50, "weight_max_kg": 68},
+      {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 156, "wide": false, "waist_mm": 252, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 155, "wide": true, "waist_mm": 260, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 64, "weight_max_kg": 91},
+      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 73, "weight_max_kg": 100}
+    ]
+  },
+  {
+    "id": "lib-tech-skate-banana",
+    "brand": "Lib Tech",
+    "model": "Skate Banana",
+    "styles": ["park"],
+    "skills": ["beginner", "intermediate", "advanced"],
+    "flex": 3,
+    "profile": "rocker",
+    "shape": "twin",
+    "sizes": [
+      {"length_cm": 148, "wide": false, "waist_mm": 246, "weight_min_kg": 45, "weight_max_kg": 68},
+      {"length_cm": 152, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 77},
+      {"length_cm": 156, "wide": false, "waist_mm": 253, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 156, "wide": true, "waist_mm": 262, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 159, "wide": false, "waist_mm": 255, "weight_min_kg": 73, "weight_max_kg": 95}
+    ]
+  },
+  {
+    "id": "capita-mercury",
+    "brand": "CAPiTA",
+    "model": "Mercury",
+    "styles": ["all-mountain"],
+    "skills": ["intermediate", "advanced", "expert"],
+    "flex": 7,
+    "profile": "hybrid",
+    "shape": "directional",
+    "sizes": [
+      {"length_cm": 153, "wide": false, "waist_mm": 251, "weight_min_kg": 45, "weight_max_kg": 73},
+      {"length_cm": 155, "wide": false, "waist_mm": 253, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 157, "wide": false, "waist_mm": 255, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 158, "wide": true, "waist_mm": 262, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 159, "wide": false, "waist_mm": 256, "weight_min_kg": 64, "weight_max_kg": 91},
+      {"length_cm": 161, "wide": false, "waist_mm": 258, "weight_min_kg": 73, "weight_max_kg": 100}
+    ]
+  },
+  {
+    "id": "jones-mountain-twin",
+    "brand": "Jones",
+    "model": "Mountain Twin",
+    "styles": ["all-mountain", "park"],
+    "skills": ["intermediate", "advanced"],
+    "flex": 6,
+    "profile": "hybrid",
+    "shape": "twin",
+    "sizes": [
+      {"length_cm": 151, "wide": false, "waist_mm": 249, "weight_min_kg": 50, "weight_max_kg": 73},
+      {"length_cm": 154, "wide": false, "waist_mm": 251, "weight_min_kg": 54, "weight_max_kg": 77},
+      {"length_cm": 157, "wide": false, "waist_mm": 253, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 156, "wide": true, "waist_mm": 261, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 73, "weight_max_kg": 95}
+    ]
+  },
+  {
+    "id": "ride-warpig",
+    "brand": "Ride",
+    "model": "Warpig",
+    "styles": ["all-mountain", "powder", "park"],
+    "skills": ["intermediate", "advanced"],
+    "flex": 5,
+    "profile": "flat",
+    "shape": "directional",
+    "volume_shifted": true,
+    "sizes": [
+      {"length_cm": 142, "wide": true, "waist_mm": 255, "weight_min_kg": 27, "weight_max_kg": 73},
+      {"length_cm": 148, "wide": true, "waist_mm": 260, "weight_min_kg": 45, "weight_max_kg": 93},
+      {"length_cm": 151, "wide": true, "waist_mm": 265, "weight_min_kg": 59, "weight_max_kg": 95},
+      {"length_cm": 154, "wide": true, "waist_mm": 270, "weight_min_kg": 64, "weight_max_kg": 100},
+      {"length_cm": 158, "wide": true, "waist_mm": 277, "weight_min_kg": 77, "weight_max_kg": 109}
+    ]
+  },
+  {
+    "id": "jones-flagship",
+    "brand": "Jones",
+    "model": "Flagship",
+    "styles": ["powder", "all-mountain"],
+    "skills": ["advanced", "expert"],
+    "flex": 8,
+    "profile": "hybrid",
+    "shape": "directional",
+    "sizes": [
+      {"length_cm": 154, "wide": false, "waist_mm": 246, "weight_min_kg": 54, "weight_max_kg": 77},
+      {"length_cm": 158, "wide": false, "waist_mm": 249, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 159, "wide": true, "waist_mm": 263, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 161, "wide": false, "waist_mm": 252, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 164, "wide": false, "waist_mm": 254, "weight_min_kg": 73, "weight_max_kg": 95},
+      {"length_cm": 165, "wide": true, "waist_mm": 266, "weight_min_kg": 73, "weight_max_kg": 95}
+    ]
+  },
+  {
+    "id": "jones-mind-expander",
+    "brand": "Jones",
+    "model": "Mind Expander",
+    "styles": ["powder"],
+    "skills": ["intermediate", "advanced", "expert"],
+    "flex": 6,
+    "profile": "rocker",
+    "shape": "directional",
+    "volume_shifted": true,
+    "sizes": [
+      {"length_cm": 146, "wide": true, "waist_mm": 258, "weight_min_kg": 50, "weight_max_kg": 73},
+      {"length_cm": 150, "wide": true, "waist_mm": 262, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 154, "wide": true, "waist_mm": 266, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 158, "wide": true, "waist_mm": 270, "weight_min_kg": 77, "weight_max_kg": 100}
+    ]
+  },
+  {
+    "id": "k2-passport",
+    "brand": "K2",
+    "model": "Passport",
+    "styles": ["powder", "all-mountain"],
+    "skills": ["intermediate", "advanced", "expert"],
+    "flex": 6,
+    "profile": "hybrid",
+    "shape": "directional",
+    "sizes": [
+      {"length_cm": 151, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 77},
+      {"length_cm": 154, "wide": false, "waist_mm": 252, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 157, "wide": false, "waist_mm": 254, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 159, "wide": true, "waist_mm": 264, "weight_min_kg": 68, "weight_max_kg": 91},
+      {"length_cm": 161, "wide": false, "waist_mm": 256, "weight_min_kg": 73, "weight_max_kg": 95}
+    ]
+  }
+]
