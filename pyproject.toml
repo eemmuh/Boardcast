@@ -1,0 +1,19 @@
+[project]
+name = "snowride"
+version = "0.1.0"
+description = "CLI that recommends a snowboard from rider fit, resort, and weather."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+snowride = "snowride.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["snowride*"]
+
+[tool.setuptools.package-data]
+snowride = ["boards.json"]
