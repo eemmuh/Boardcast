@@ -275,7 +275,8 @@ def _summary(
         size = f"{length_min} cm"
     else:
         size = f"{length_min}–{length_max} cm"
+    article = "an" if board_type[0] in "aeiou" else "a"
     return (
         f"{rider.skill} rider, {rider.style} setup. "
-        f"For {condition} conditions, ride a {board_type} board around {size}."
+        f"For {condition} conditions, ride {article} {board_type} board around {size}."
     )
