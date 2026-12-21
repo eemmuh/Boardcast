@@ -105,7 +105,7 @@ def recommend(rider: Rider, condition: str, boards: list[dict] | None = None) ->
 def _best_size(board: dict, rider: Rider, condition: str) -> BoardPick | None:
     if rider.skill not in board["skills"]:
         return None
-    if rider.style not in board["styles"] and not _style_overlap(rider.style, board):
+    if not _style_fits(rider.style, board):
         return None
 
     needed_waist = min_waist_mm(rider.boot_mondo)
@@ -138,11 +138,11 @@ def _best_size(board: dict, rider: Rider, condition: str) -> BoardPick | None:
     return best
 
 
-def _style_overlap(style: str, board: dict) -> bool:
-    # All-mountain riders can use a versatile powder or park board.
+def _style_fits(style: str, board: dict) -> bool:
+    styles = board["styles"]
     if style == "all-mountain":
-        return True
-    return False
+        return "all-mountain" in styles
+    return style in styles
 
 
 def _weight_fits(weight_kg: float, size: dict) -> bool:

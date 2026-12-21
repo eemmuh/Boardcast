@@ -1,6 +1,6 @@
 import unittest
 
-from snowride.recommend import Rider, min_waist_mm, recommend, target_length_cm
+from snowride.recommend import Rider, load_boards, min_waist_mm, recommend, target_length_cm
 
 
 class RecommendTests(unittest.TestCase):
@@ -60,6 +60,25 @@ class RecommendTests(unittest.TestCase):
         result = recommend(rider, "ice")
         self.assertIn("soft flex", result.board_type)
         self.assertNotIn("medium-stiff", result.summary)
+
+    def test_all_mountain_excludes_park_only_boards(self):
+        rider = Rider(170, 68, 26.5, "beginner", "all-mountain")
+        result = recommend(rider, "groomers")
+        boards = {f"{board['brand']} {board['model']}": board for board in load_boards()}
+        for pick in result.picks:
+            styles = boards[f"{pick.brand} {pick.model}"]["styles"]
+            self.assertIn("all-mountain", styles)
+
+    def test_park_and_powder_require_matching_style(self):
+        boards = {f"{board['brand']} {board['model']}": board for board in load_boards()}
+
+        park = recommend(Rider(175, 73, 27.5, "intermediate", "park"), "groomers")
+        for pick in park.picks:
+            self.assertIn("park", boards[f"{pick.brand} {pick.model}"]["styles"])
+
+        powder = recommend(Rider(178, 77, 28, "advanced", "powder"), "powder")
+        for pick in powder.picks:
+            self.assertIn("powder", boards[f"{pick.brand} {pick.model}"]["styles"])
 
     def test_target_length_shortens_for_beginners(self):
         beginner = Rider(178, 75, 28, "beginner", "all-mountain")
