@@ -6,14 +6,16 @@
     "styles": ["all-mountain", "park"],
     "skills": ["beginner", "intermediate"],
     "flex": 3,
-    "profile": "flat",
-    "shape": "twin",
+    "profile": "camber",
+    "shape": "directional",
     "sizes": [
       {"length_cm": 145, "wide": false, "waist_mm": 245, "weight_min_kg": 45, "weight_max_kg": 68},
       {"length_cm": 150, "wide": false, "waist_mm": 248, "weight_min_kg": 54, "weight_max_kg": 82},
-      {"length_cm": 155, "wide": false, "waist_mm": 252, "weight_min_kg": 59, "weight_max_kg": 86},
-      {"length_cm": 155, "wide": true, "waist_mm": 260, "weight_min_kg": 59, "weight_max_kg": 86},
-      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 68, "weight_max_kg": 100}
+      {"length_cm": 155, "wide": false, "waist_mm": 252, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 155, "wide": true, "waist_mm": 260, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 160, "wide": true, "waist_mm": 265, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 165, "wide": true, "waist_mm": 270, "weight_min_kg": 82, "weight_max_kg": 118}
     ]
   },
   {
@@ -27,10 +29,13 @@
     "shape": "directional-twin",
     "sizes": [
       {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 154, "wide": true, "waist_mm": 258, "weight_min_kg": 54, "weight_max_kg": 82},
       {"length_cm": 156, "wide": false, "waist_mm": 252, "weight_min_kg": 68, "weight_max_kg": 91},
       {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 68, "weight_max_kg": 91},
       {"length_cm": 158, "wide": true, "waist_mm": 262, "weight_min_kg": 68, "weight_max_kg": 91},
-      {"length_cm": 162, "wide": false, "waist_mm": 256, "weight_min_kg": 82, "weight_max_kg": 118}
+      {"length_cm": 162, "wide": false, "waist_mm": 256, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 162, "wide": true, "waist_mm": 264, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 166, "wide": true, "waist_mm": 266, "weight_min_kg": 82, "weight_max_kg": 118}
     ]
   },
   {
@@ -45,11 +50,14 @@
     "sizes": [
       {"length_cm": 150, "wide": false, "waist_mm": 248, "weight_min_kg": 54, "weight_max_kg": 82},
       {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 154, "wide": true, "waist_mm": 258, "weight_min_kg": 54, "weight_max_kg": 82},
       {"length_cm": 156, "wide": false, "waist_mm": 252, "weight_min_kg": 68, "weight_max_kg": 91},
       {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 68, "weight_max_kg": 91},
       {"length_cm": 158, "wide": true, "waist_mm": 262, "weight_min_kg": 68, "weight_max_kg": 91},
       {"length_cm": 162, "wide": false, "waist_mm": 256, "weight_min_kg": 82, "weight_max_kg": 118},
-      {"length_cm": 162, "wide": true, "waist_mm": 264, "weight_min_kg": 82, "weight_max_kg": 118}
+      {"length_cm": 162, "wide": true, "waist_mm": 264, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 166, "wide": true, "waist_mm": 266, "weight_min_kg": 82, "weight_max_kg": 118},
+      {"length_cm": 170, "wide": true, "waist_mm": 270, "weight_min_kg": 82, "weight_max_kg": 118}
     ]
   },
   {
@@ -74,16 +82,20 @@
     "model": "DOA",
     "styles": ["park", "all-mountain"],
     "skills": ["intermediate", "advanced", "expert"],
-    "flex": 5,
+    "flex": 6,
     "profile": "camber",
     "shape": "twin",
     "sizes": [
+      {"length_cm": 148, "wide": false, "waist_mm": 244, "weight_min_kg": 40, "weight_max_kg": 68},
+      {"length_cm": 150, "wide": false, "waist_mm": 246, "weight_min_kg": 45, "weight_max_kg": 68},
       {"length_cm": 152, "wide": false, "waist_mm": 248, "weight_min_kg": 50, "weight_max_kg": 68},
-      {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 82},
+      {"length_cm": 154, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 81},
       {"length_cm": 156, "wide": false, "waist_mm": 252, "weight_min_kg": 59, "weight_max_kg": 86},
-      {"length_cm": 155, "wide": true, "waist_mm": 260, "weight_min_kg": 59, "weight_max_kg": 86},
-      {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 64, "weight_max_kg": 91},
-      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 73, "weight_max_kg": 100}
+      {"length_cm": 155, "wide": true, "waist_mm": 258, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 158, "wide": false, "waist_mm": 254, "weight_min_kg": 63, "weight_max_kg": 90},
+      {"length_cm": 160, "wide": false, "waist_mm": 257, "weight_min_kg": 72, "weight_max_kg": 100},
+      {"length_cm": 159, "wide": true, "waist_mm": 261, "weight_min_kg": 68, "weight_max_kg": 95},
+      {"length_cm": 162, "wide": false, "waist_mm": 259, "weight_min_kg": 82, "weight_max_kg": 110}
     ]
   },
   {
@@ -92,15 +104,18 @@
     "model": "Skate Banana",
     "styles": ["park"],
     "skills": ["beginner", "intermediate", "advanced"],
-    "flex": 3,
+    "flex": 5,
     "profile": "rocker",
     "shape": "twin",
     "sizes": [
-      {"length_cm": 148, "wide": false, "waist_mm": 246, "weight_min_kg": 45, "weight_max_kg": 68},
-      {"length_cm": 152, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 77},
-      {"length_cm": 156, "wide": false, "waist_mm": 253, "weight_min_kg": 64, "weight_max_kg": 86},
-      {"length_cm": 156, "wide": true, "waist_mm": 262, "weight_min_kg": 64, "weight_max_kg": 86},
-      {"length_cm": 159, "wide": false, "waist_mm": 255, "weight_min_kg": 73, "weight_max_kg": 95}
+      {"length_cm": 150, "wide": false, "waist_mm": 250, "weight_min_kg": 29, "weight_max_kg": 120},
+      {"length_cm": 152, "wide": false, "waist_mm": 252, "weight_min_kg": 32, "weight_max_kg": 120},
+      {"length_cm": 153, "wide": true, "waist_mm": 261, "weight_min_kg": 34, "weight_max_kg": 120},
+      {"length_cm": 154, "wide": false, "waist_mm": 253, "weight_min_kg": 34, "weight_max_kg": 120},
+      {"length_cm": 156, "wide": false, "waist_mm": 255, "weight_min_kg": 36, "weight_max_kg": 120},
+      {"length_cm": 156, "wide": true, "waist_mm": 265, "weight_min_kg": 36, "weight_max_kg": 120},
+      {"length_cm": 159, "wide": false, "waist_mm": 255, "weight_min_kg": 39, "weight_max_kg": 120},
+      {"length_cm": 159, "wide": true, "waist_mm": 265, "weight_min_kg": 39, "weight_max_kg": 120}
     ]
   },
   {
@@ -113,12 +128,16 @@
     "profile": "hybrid",
     "shape": "directional",
     "sizes": [
-      {"length_cm": 153, "wide": false, "waist_mm": 251, "weight_min_kg": 45, "weight_max_kg": 73},
-      {"length_cm": 155, "wide": false, "waist_mm": 253, "weight_min_kg": 54, "weight_max_kg": 82},
-      {"length_cm": 157, "wide": false, "waist_mm": 255, "weight_min_kg": 59, "weight_max_kg": 86},
-      {"length_cm": 158, "wide": true, "waist_mm": 262, "weight_min_kg": 59, "weight_max_kg": 86},
-      {"length_cm": 159, "wide": false, "waist_mm": 256, "weight_min_kg": 64, "weight_max_kg": 91},
-      {"length_cm": 161, "wide": false, "waist_mm": 258, "weight_min_kg": 73, "weight_max_kg": 100}
+      {"length_cm": 150, "wide": false, "waist_mm": 251, "weight_min_kg": 40, "weight_max_kg": 68},
+      {"length_cm": 153, "wide": false, "waist_mm": 253, "weight_min_kg": 45, "weight_max_kg": 72},
+      {"length_cm": 155, "wide": false, "waist_mm": 255, "weight_min_kg": 54, "weight_max_kg": 81},
+      {"length_cm": 156, "wide": true, "waist_mm": 261, "weight_min_kg": 54, "weight_max_kg": 81},
+      {"length_cm": 157, "wide": false, "waist_mm": 257, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 158, "wide": true, "waist_mm": 263, "weight_min_kg": 59, "weight_max_kg": 86},
+      {"length_cm": 159, "wide": false, "waist_mm": 259, "weight_min_kg": 63, "weight_max_kg": 90},
+      {"length_cm": 160, "wide": true, "waist_mm": 265, "weight_min_kg": 63, "weight_max_kg": 90},
+      {"length_cm": 161, "wide": false, "waist_mm": 261, "weight_min_kg": 72, "weight_max_kg": 99},
+      {"length_cm": 162, "wide": true, "waist_mm": 267, "weight_min_kg": 68, "weight_max_kg": 95}
     ]
   },
   {
@@ -131,11 +150,16 @@
     "profile": "hybrid",
     "shape": "twin",
     "sizes": [
-      {"length_cm": 151, "wide": false, "waist_mm": 249, "weight_min_kg": 50, "weight_max_kg": 73},
+      {"length_cm": 149, "wide": false, "waist_mm": 244, "weight_min_kg": 49, "weight_max_kg": 73},
+      {"length_cm": 151, "wide": false, "waist_mm": 248, "weight_min_kg": 49, "weight_max_kg": 73},
+      {"length_cm": 153, "wide": true, "waist_mm": 257, "weight_min_kg": 54, "weight_max_kg": 77},
       {"length_cm": 154, "wide": false, "waist_mm": 251, "weight_min_kg": 54, "weight_max_kg": 77},
-      {"length_cm": 157, "wide": false, "waist_mm": 253, "weight_min_kg": 64, "weight_max_kg": 86},
-      {"length_cm": 156, "wide": true, "waist_mm": 261, "weight_min_kg": 59, "weight_max_kg": 82},
-      {"length_cm": 160, "wide": false, "waist_mm": 256, "weight_min_kg": 73, "weight_max_kg": 95}
+      {"length_cm": 156, "wide": true, "waist_mm": 259, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 157, "wide": false, "waist_mm": 254, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 159, "wide": true, "waist_mm": 261, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 160, "wide": false, "waist_mm": 257, "weight_min_kg": 67, "weight_max_kg": 91},
+      {"length_cm": 162, "wide": true, "waist_mm": 263, "weight_min_kg": 67, "weight_max_kg": 91},
+      {"length_cm": 163, "wide": false, "waist_mm": 260, "weight_min_kg": 73, "weight_max_kg": 95}
     ]
   },
   {
@@ -149,11 +173,11 @@
     "shape": "directional",
     "volume_shifted": true,
     "sizes": [
-      {"length_cm": 142, "wide": true, "waist_mm": 255, "weight_min_kg": 27, "weight_max_kg": 73},
+      {"length_cm": 142, "wide": true, "waist_mm": 250, "weight_min_kg": 27, "weight_max_kg": 73},
       {"length_cm": 148, "wide": true, "waist_mm": 260, "weight_min_kg": 45, "weight_max_kg": 93},
       {"length_cm": 151, "wide": true, "waist_mm": 265, "weight_min_kg": 59, "weight_max_kg": 95},
       {"length_cm": 154, "wide": true, "waist_mm": 270, "weight_min_kg": 64, "weight_max_kg": 100},
-      {"length_cm": 158, "wide": true, "waist_mm": 277, "weight_min_kg": 77, "weight_max_kg": 109}
+      {"length_cm": 158, "wide": true, "waist_mm": 277, "weight_min_kg": 77, "weight_max_kg": 100}
     ]
   },
   {
@@ -166,12 +190,17 @@
     "profile": "hybrid",
     "shape": "directional",
     "sizes": [
+      {"length_cm": 151, "wide": false, "waist_mm": 243, "weight_min_kg": 54, "weight_max_kg": 77},
       {"length_cm": 154, "wide": false, "waist_mm": 246, "weight_min_kg": 54, "weight_max_kg": 77},
+      {"length_cm": 156, "wide": true, "waist_mm": 261, "weight_min_kg": 59, "weight_max_kg": 82},
       {"length_cm": 158, "wide": false, "waist_mm": 249, "weight_min_kg": 59, "weight_max_kg": 82},
       {"length_cm": 159, "wide": true, "waist_mm": 263, "weight_min_kg": 64, "weight_max_kg": 86},
       {"length_cm": 161, "wide": false, "waist_mm": 252, "weight_min_kg": 64, "weight_max_kg": 86},
+      {"length_cm": 162, "wide": true, "waist_mm": 263, "weight_min_kg": 73, "weight_max_kg": 95},
       {"length_cm": 164, "wide": false, "waist_mm": 254, "weight_min_kg": 73, "weight_max_kg": 95},
-      {"length_cm": 165, "wide": true, "waist_mm": 266, "weight_min_kg": 73, "weight_max_kg": 95}
+      {"length_cm": 165, "wide": true, "waist_mm": 266, "weight_min_kg": 73, "weight_max_kg": 95},
+      {"length_cm": 167, "wide": false, "waist_mm": 259, "weight_min_kg": 77, "weight_max_kg": 100},
+      {"length_cm": 169, "wide": true, "waist_mm": 270, "weight_min_kg": 77, "weight_max_kg": 100}
     ]
   },
   {
@@ -185,10 +214,12 @@
     "shape": "directional",
     "volume_shifted": true,
     "sizes": [
-      {"length_cm": 146, "wide": true, "waist_mm": 258, "weight_min_kg": 50, "weight_max_kg": 73},
-      {"length_cm": 150, "wide": true, "waist_mm": 262, "weight_min_kg": 59, "weight_max_kg": 82},
-      {"length_cm": 154, "wide": true, "waist_mm": 266, "weight_min_kg": 68, "weight_max_kg": 91},
-      {"length_cm": 158, "wide": true, "waist_mm": 270, "weight_min_kg": 77, "weight_max_kg": 100}
+      {"length_cm": 146, "wide": false, "waist_mm": 248, "weight_min_kg": 49, "weight_max_kg": 73},
+      {"length_cm": 150, "wide": false, "waist_mm": 252, "weight_min_kg": 54, "weight_max_kg": 77},
+      {"length_cm": 154, "wide": false, "waist_mm": 256, "weight_min_kg": 59, "weight_max_kg": 82},
+      {"length_cm": 158, "wide": true, "waist_mm": 260, "weight_min_kg": 67, "weight_max_kg": 91},
+      {"length_cm": 162, "wide": true, "waist_mm": 264, "weight_min_kg": 77, "weight_max_kg": 100},
+      {"length_cm": 166, "wide": true, "waist_mm": 268, "weight_min_kg": 77, "weight_max_kg": 100}
     ]
   },
   {
@@ -201,11 +232,18 @@
     "profile": "hybrid",
     "shape": "directional",
     "sizes": [
-      {"length_cm": 151, "wide": false, "waist_mm": 250, "weight_min_kg": 54, "weight_max_kg": 77},
-      {"length_cm": 154, "wide": false, "waist_mm": 252, "weight_min_kg": 59, "weight_max_kg": 82},
-      {"length_cm": 157, "wide": false, "waist_mm": 254, "weight_min_kg": 64, "weight_max_kg": 86},
-      {"length_cm": 159, "wide": true, "waist_mm": 264, "weight_min_kg": 68, "weight_max_kg": 91},
-      {"length_cm": 161, "wide": false, "waist_mm": 256, "weight_min_kg": 73, "weight_max_kg": 95}
+      {"length_cm": 146, "wide": false, "waist_mm": 243, "weight_min_kg": 41, "weight_max_kg": 73},
+      {"length_cm": 149, "wide": false, "waist_mm": 246, "weight_min_kg": 41, "weight_max_kg": 73},
+      {"length_cm": 151, "wide": false, "waist_mm": 248, "weight_min_kg": 54, "weight_max_kg": 86},
+      {"length_cm": 151, "wide": true, "waist_mm": 254, "weight_min_kg": 54, "weight_max_kg": 86},
+      {"length_cm": 154, "wide": false, "waist_mm": 252, "weight_min_kg": 54, "weight_max_kg": 86},
+      {"length_cm": 154, "wide": true, "waist_mm": 260, "weight_min_kg": 54, "weight_max_kg": 86},
+      {"length_cm": 157, "wide": false, "waist_mm": 255, "weight_min_kg": 54, "weight_max_kg": 86},
+      {"length_cm": 157, "wide": true, "waist_mm": 263, "weight_min_kg": 54, "weight_max_kg": 86},
+      {"length_cm": 159, "wide": true, "waist_mm": 266, "weight_min_kg": 59, "weight_max_kg": 95},
+      {"length_cm": 160, "wide": false, "waist_mm": 258, "weight_min_kg": 59, "weight_max_kg": 95},
+      {"length_cm": 162, "wide": true, "waist_mm": 269, "weight_min_kg": 64, "weight_max_kg": 104},
+      {"length_cm": 163, "wide": false, "waist_mm": 261, "weight_min_kg": 64, "weight_max_kg": 104}
     ]
   }
 ]

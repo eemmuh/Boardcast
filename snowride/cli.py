@@ -113,7 +113,7 @@ def print_result(units: str, rider: Rider, conditions, result) -> None:
             f"flex {pick.flex}/10, {pick.profile}, {pick.shape}"
         )
         print(f"   Why: {', '.join(pick.reasons[:3])}")
-    print("\nCatalog specs are approximate. Try the board if you can.")
+    print("\nSize charts come from manufacturer specs. Try the board if you can.")
 
 
 def ask_text(prompt: str, default: str | None = None) -> str:

@@ -43,7 +43,7 @@ Credit those sources if you reuse their data. Open-Meteo's free API is for non-c
 
 ## Catalog
 
-`snowride/boards.json` is a small starter catalog. Specs are approximate and meant for recommendations, not shopping.
+`snowride/boards.json` is a small starter catalog. Length, waist width, and rider-weight ranges follow published manufacturer size charts. Flex and profile are simplified for matching.
 
 ## Tests
 
