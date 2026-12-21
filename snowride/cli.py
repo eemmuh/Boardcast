@@ -2,17 +2,19 @@
 
 from __future__ import annotations
 
+import argparse
 from datetime import date, datetime
 
 from snowride.apis import ApiError, collect_conditions, find_resorts
 from snowride.recommend import SKILLS, STYLES, Rider, recommend
 
 BOOT_SYSTEMS = ("us-mens", "us-womens", "mondo")
+UNITS = ("imperial", "metric")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     try:
-        run()
+        run(parse_args(argv))
     except (KeyboardInterrupt, EOFError):
         print("\nCancelled.")
         raise SystemExit(130) from None
@@ -21,19 +23,38 @@ def main() -> None:
         raise SystemExit(1) from None
 
 
-def run() -> None:
-    print("Snowride")
-    print("Answer the prompts to get a board recommendation.\n")
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Recommend a snowboard from rider fit, resort, and weather."
+    )
+    parser.add_argument("--units", choices=UNITS)
+    parser.add_argument("--height", help="Imperial: 5 10. Metric: centimeters.")
+    parser.add_argument("--weight", type=float, help="Pounds or kilograms, matching --units.")
+    parser.add_argument("--boot-system", choices=BOOT_SYSTEMS)
+    parser.add_argument("--boot", type=float, help="Boot size in the chosen boot system.")
+    parser.add_argument("--skill", choices=SKILLS)
+    parser.add_argument("--style", choices=STYLES)
+    parser.add_argument("--place", help="Resort name, town, or city.")
+    parser.add_argument("--date", help="Ride date as YYYY-MM-DD. Defaults to today with flags.")
+    parser.add_argument("--resort", type=int, help="1-based match number when several resorts fit.")
+    return parser.parse_args(argv)
 
-    units = ask_choice("Units", ("imperial", "metric"))
-    rider = ask_rider(units)
-    place = ask_text("Resort or location")
-    ride_date = ask_date()
+
+def run(args: argparse.Namespace | None = None) -> None:
+    args = args or parse_args([])
+    print("Snowride")
+    if not _has_rider_flags(args):
+        print("Answer the prompts to get a board recommendation.\n")
+
+    units = args.units or ask_choice("Units", UNITS)
+    rider = rider_from_args(args, units)
+    place = args.place or ask_text("Resort or location")
+    ride_date = date_from_args(args)
 
     resorts = find_resorts(place)
     if not resorts:
         raise ValueError(f"No ski resort found for '{place}'.")
-    resort = choose_resort(resorts)
+    resort = choose_resort(resorts, choice=args.resort, interactive=args.place is None)
 
     print("\nCollecting weather and snow conditions...")
     conditions = collect_conditions(resort, ride_date)
@@ -41,31 +62,65 @@ def run() -> None:
     print_result(units, rider, conditions, result)
 
 
-def ask_rider(units: str) -> Rider:
+def rider_from_args(args: argparse.Namespace, units: str) -> Rider:
     if units == "imperial":
-        height_cm = ask_parsed("Height (ft in, e.g. 5 10)", parse_height_ft_in) * 2.54
-        weight_kg = ask_parsed("Weight (lb)", lambda raw: parse_positive(raw, "weight")) * 0.45359237
+        height_raw = args.height or ask_parsed("Height (ft in, e.g. 5 10)", lambda raw: raw)
+        height_cm = parse_height_ft_in(str(height_raw)) * 2.54
+        weight = args.weight if args.weight is not None else ask_parsed(
+            "Weight (lb)", lambda raw: parse_positive(raw, "weight")
+        )
+        weight_kg = parse_positive(str(weight), "weight") * 0.45359237
         default_boot = "us-mens"
     else:
-        height_cm = ask_parsed("Height (cm)", lambda raw: parse_positive(raw, "height"))
-        weight_kg = ask_parsed("Weight (kg)", lambda raw: parse_positive(raw, "weight"))
+        height = args.height if args.height is not None else ask_parsed(
+            "Height (cm)", lambda raw: parse_positive(raw, "height")
+        )
+        height_cm = parse_positive(str(height), "height")
+        weight = args.weight if args.weight is not None else ask_parsed(
+            "Weight (kg)", lambda raw: parse_positive(raw, "weight")
+        )
+        weight_kg = parse_positive(str(weight), "weight")
         default_boot = "mondo"
 
-    boot_system = ask_choice("Boot system", BOOT_SYSTEMS, default=default_boot)
-    boot_size = ask_parsed("Boot size", lambda raw: parse_positive(raw, "boot size"))
-    skill = ask_choice("Skill", SKILLS)
-    style = ask_choice("Riding style", STYLES)
+    boot_system = args.boot_system or ask_choice("Boot system", BOOT_SYSTEMS, default=default_boot)
+    boot_size = args.boot if args.boot is not None else ask_parsed(
+        "Boot size", lambda raw: parse_positive(raw, "boot size")
+    )
+    skill = args.skill or ask_choice("Skill", SKILLS)
+    style = args.style or ask_choice("Riding style", STYLES)
     return Rider(
         height_cm=height_cm,
         weight_kg=weight_kg,
-        boot_mondo=to_mondo(boot_size, boot_system),
+        boot_mondo=to_mondo(parse_positive(str(boot_size), "boot size"), boot_system),
         skill=skill,
         style=style,
     )
 
 
-def choose_resort(resorts: list[dict]) -> dict:
-    if len(resorts) == 1:
+def date_from_args(args: argparse.Namespace) -> date:
+    if args.date:
+        try:
+            return datetime.strptime(args.date, "%Y-%m-%d").date()
+        except ValueError as exc:
+            raise ValueError("Use YYYY-MM-DD for --date.") from exc
+    if args.place:
+        return date.today()
+    return ask_date()
+
+
+def choose_resort(
+    resorts: list[dict],
+    choice: int | None = None,
+    interactive: bool = True,
+) -> dict:
+    if choice is not None:
+        if not 1 <= choice <= len(resorts):
+            raise ValueError(f"--resort must be from 1 to {len(resorts)}.")
+        resort = resorts[choice - 1]
+        print(f"Using resort: {format_resort(resort)}")
+        return resort
+
+    if len(resorts) == 1 or not interactive:
         resort = resorts[0]
         print(f"Using resort: {format_resort(resort)}")
         return resort
@@ -79,6 +134,21 @@ def choose_resort(resorts: list[dict]) -> dict:
         if raw.isdigit() and 1 <= int(raw) <= len(resorts):
             return resorts[int(raw) - 1]
         print(f"Enter a number from 1 to {len(resorts)}.")
+
+
+def _has_rider_flags(args: argparse.Namespace) -> bool:
+    return any(
+        value is not None
+        for value in (
+            args.units,
+            args.height,
+            args.weight,
+            args.boot,
+            args.skill,
+            args.style,
+            args.place,
+        )
+    )
 
 
 def print_result(units: str, rider: Rider, conditions, result) -> None:

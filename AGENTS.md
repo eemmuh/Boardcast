@@ -13,6 +13,7 @@ Python CLI that recommends a snowboard from rider fit, resort, and weather.
 
 ```bash
 python3 -m snowride
+python3 -m snowride --help
 python3 -m unittest discover -s tests -v
 ```
 

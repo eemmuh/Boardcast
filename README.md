@@ -21,7 +21,22 @@ If your Python scripts directory is on `PATH`, you can also run:
 snowride
 ```
 
-The CLI asks for:
+You can also pass flags:
+
+```bash
+python3 -m snowride \
+  --units imperial \
+  --height "5 10" \
+  --weight 170 \
+  --boot-system us-mens \
+  --boot 10.5 \
+  --skill intermediate \
+  --style all-mountain \
+  --place Breckenridge \
+  --date 2026-12-21
+```
+
+If several resorts match `--place`, add `--resort 2` to pick one. With no flags, the CLI asks for:
 
 - units: imperial or metric
 - height, weight, and boot size
