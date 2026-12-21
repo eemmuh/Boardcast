@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import math
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
+from pathlib import Path
 
 from snowride.conditions import Conditions
 
@@ -17,6 +19,8 @@ OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 POWDERCOW = "https://powdercow.com/api/v1"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
+CACHE_DIR = Path.home() / ".cache" / "snowride"
+INDEX_TTL_SECONDS = 24 * 60 * 60
 
 
 class ApiError(RuntimeError):
@@ -61,7 +65,7 @@ def geocode(query: str) -> dict | None:
 
 
 def nearest_resorts(latitude: float, longitude: float, limit: int = 5) -> list[dict]:
-    data = get_json(f"{SKIFORECAST}/resorts/index")
+    data = resort_index()
     resorts = data.get("resorts", []) if isinstance(data, dict) else []
     ranked = []
     for resort in resorts:
@@ -85,6 +89,17 @@ def nearest_resorts(latitude: float, longitude: float, limit: int = 5) -> list[d
         item["distance_km"] = round(distance, 1)
         nearby.append(item)
     return nearby
+
+
+def resort_index() -> dict:
+    cached = _read_cache("resort-index.json")
+    if cached is not None:
+        return cached
+    data = get_json(f"{SKIFORECAST}/resorts/index")
+    if not isinstance(data, dict):
+        raise ApiError("SkiForecast resort index was not a JSON object.")
+    _write_cache("resort-index.json", data)
+    return data
 
 
 def resort_details(resort: dict) -> dict:
@@ -119,6 +134,8 @@ def collect_conditions(resort: dict, ride_date: date) -> Conditions:
     if ski:
         weather.update({key: ski[key] for key in ski if ski[key] is not None})
         sources.append("SkiForecast")
+    elif resort.get("id") is not None:
+        notes.append("SkiForecast has no outlook for this date; using Open-Meteo.")
 
     powder = None
     if ride_date == date.today():
@@ -129,6 +146,8 @@ def collect_conditions(resort: dict, ride_date: date) -> Conditions:
                 f"PowderCow depth {powder['depth']} cm, "
                 f"{powder['fresh48']} cm in the last 48 hours."
             )
+        else:
+            notes.append("PowderCow report unavailable; using the weather forecast.")
 
     recent = weather.get("recent_snow_cm", 0.0)
     depth = None
@@ -186,7 +205,7 @@ def _open_meteo_day(
         url = f"{OPEN_METEO_ARCHIVE}?{urllib.parse.urlencode(params)}"
     else:
         if ride_date > today + timedelta(days=15):
-            raise ApiError("Pick a date within the next 15 days, or a past date.")
+            raise ApiError("Forecasts cover the next 15 days. Pick a nearer date, or a past date.")
         url = f"{OPEN_METEO}?{urllib.parse.urlencode(params)}"
 
     data = get_json(url)
@@ -275,3 +294,24 @@ def _distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 def _normalize(value: str) -> str:
     return "".join(char for char in value.lower() if char.isalnum())
+
+
+def _read_cache(name: str) -> dict | None:
+    path = CACHE_DIR / name
+    try:
+        if not path.exists():
+            return None
+        if time.time() - path.stat().st_mtime > INDEX_TTL_SECONDS:
+            return None
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _write_cache(name: str, data: dict) -> None:
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        (CACHE_DIR / name).write_text(json.dumps(data))
+    except OSError:
+        return
