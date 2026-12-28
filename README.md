@@ -1,30 +1,30 @@
-# Snowride
+# Boardcast
 
-Snowride is a command-line tool that recommends a snowboard from rider fit, resort, and weather.
+Boardcast is a command-line tool that recommends a snowboard from rider fit, resort, and weather.
 
 ## Setup
 
 ```bash
-cd snowride
+cd boardcast
 python3 -m pip install -e .
 ```
 
 ## Run
 
 ```bash
-python3 -m snowride
+python3 -m boardcast
 ```
 
 If your Python scripts directory is on `PATH`, you can also run:
 
 ```bash
-snowride
+boardcast
 ```
 
 You can also pass flags:
 
 ```bash
-python3 -m snowride \
+python3 -m boardcast \
   --units imperial \
   --height "5 10" \
   --weight 170 \
@@ -54,7 +54,7 @@ Credit those sources if you reuse their data. Open-Meteo's free API is for non-c
 
 ## Catalog
 
-`snowride/boards.json` is a small starter catalog. Length, waist width, and rider-weight ranges follow published manufacturer size charts. Flex and profile are simplified for matching.
+`boardcast/boards.json` is a small starter catalog. Length, waist width, and rider-weight ranges follow published manufacturer size charts. Flex and profile are simplified for matching.
 
 ## Tests
 

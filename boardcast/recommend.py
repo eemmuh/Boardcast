@@ -49,7 +49,7 @@ class Recommendation:
 
 
 def load_boards() -> list[dict]:
-    return json.loads(files("snowride").joinpath("boards.json").read_text())
+    return json.loads(files("boardcast").joinpath("boards.json").read_text())
 
 
 def min_waist_mm(boot_mondo: float) -> float:
