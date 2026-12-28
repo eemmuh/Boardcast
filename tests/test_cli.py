@@ -2,15 +2,15 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from snowride.cli import (
+from boardcast.cli import (
     parse_args,
     parse_height_ft_in,
     print_result,
     rider_from_args,
     to_mondo,
 )
-from snowride.conditions import Conditions
-from snowride.recommend import Rider, recommend
+from boardcast.conditions import Conditions
+from boardcast.recommend import Rider, recommend
 
 
 class CliParseTests(unittest.TestCase):

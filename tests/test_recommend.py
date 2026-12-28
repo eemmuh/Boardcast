@@ -1,6 +1,6 @@
 import unittest
 
-from snowride.recommend import Rider, load_boards, min_waist_mm, recommend, target_length_cm
+from boardcast.recommend import Rider, load_boards, min_waist_mm, recommend, target_length_cm
 
 
 class RecommendTests(unittest.TestCase):

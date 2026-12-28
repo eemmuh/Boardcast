@@ -5,9 +5,9 @@ from __future__ import annotations
 import argparse
 from datetime import date, datetime
 
-from snowride.apis import ApiError, collect_conditions, find_resorts
-from snowride.conditions import Conditions
-from snowride.recommend import SKILLS, STYLES, Recommendation, Rider, recommend
+from boardcast.apis import ApiError, collect_conditions, find_resorts
+from boardcast.conditions import Conditions
+from boardcast.recommend import SKILLS, STYLES, Recommendation, Rider, recommend
 
 BOOT_SYSTEMS = ("us-mens", "us-womens", "mondo")
 UNITS = ("imperial", "metric")
@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="snowride",
+        prog="boardcast",
         description="Recommend a snowboard from rider fit, resort, and weather.",
     )
     rider = parser.add_argument_group("rider")
@@ -48,7 +48,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def run(args: argparse.Namespace | None = None) -> None:
     args = args or parse_args([])
-    print("Snowride")
+    print("Boardcast")
     if _needs_prompts(args):
         print("Recommend a board from rider fit, resort, and weather.")
 

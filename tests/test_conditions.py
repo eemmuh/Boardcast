@@ -1,6 +1,6 @@
 import unittest
 
-from snowride.conditions import classify_condition
+from boardcast.conditions import classify_condition
 
 
 class ConditionTests(unittest.TestCase):

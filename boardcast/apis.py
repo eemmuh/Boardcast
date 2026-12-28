@@ -11,15 +11,15 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-from snowride.conditions import Conditions
+from boardcast.conditions import Conditions
 
-USER_AGENT = "snowride/0.1 (personal snowboard recommender)"
+USER_AGENT = "boardcast/0.1 (personal snowboard recommender)"
 SKIFORECAST = "https://api.skiforecast.app/api/v1"
 OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 POWDERCOW = "https://powdercow.com/api/v1"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
-CACHE_DIR = Path.home() / ".cache" / "snowride"
+CACHE_DIR = Path.home() / ".cache" / "boardcast"
 INDEX_TTL_SECONDS = 24 * 60 * 60
 
 

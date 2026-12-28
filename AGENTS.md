@@ -1,4 +1,4 @@
-# Snowride
+# Boardcast
 
 Python CLI that recommends a snowboard from rider fit, resort, and weather.
 
@@ -12,18 +12,18 @@ Python CLI that recommends a snowboard from rider fit, resort, and weather.
 ## Commands
 
 ```bash
-python3 -m snowride
-python3 -m snowride --help
+python3 -m boardcast
+python3 -m boardcast --help
 python3 -m unittest discover -s tests -v
 ```
 
 ## Layout
 
-- `snowride/cli.py` — prompts, flags, and output
-- `snowride/recommend.py` — rider fit and scoring
-- `snowride/boards.json` — starter catalog
-- `snowride/apis.py` — resort, weather, and snow lookup
-- `snowride/conditions.py` — weather to riding condition
+- `boardcast/cli.py` — prompts, flags, and output
+- `boardcast/recommend.py` — rider fit and scoring
+- `boardcast/boards.json` — starter catalog
+- `boardcast/apis.py` — resort, weather, and snow lookup
+- `boardcast/conditions.py` — weather to riding condition
 
 ## Data
 
