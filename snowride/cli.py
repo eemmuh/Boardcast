@@ -6,10 +6,12 @@ import argparse
 from datetime import date, datetime
 
 from snowride.apis import ApiError, collect_conditions, find_resorts
-from snowride.recommend import SKILLS, STYLES, Rider, recommend
+from snowride.conditions import Conditions
+from snowride.recommend import SKILLS, STYLES, Recommendation, Rider, recommend
 
 BOOT_SYSTEMS = ("us-mens", "us-womens", "mondo")
 UNITS = ("imperial", "metric")
+LABEL_WIDTH = 10
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -25,29 +27,38 @@ def main(argv: list[str] | None = None) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Recommend a snowboard from rider fit, resort, and weather."
+        prog="snowride",
+        description="Recommend a snowboard from rider fit, resort, and weather.",
     )
-    parser.add_argument("--units", choices=UNITS)
-    parser.add_argument("--height", help="Imperial: 5 10. Metric: centimeters.")
-    parser.add_argument("--weight", type=float, help="Pounds or kilograms, matching --units.")
-    parser.add_argument("--boot-system", choices=BOOT_SYSTEMS)
-    parser.add_argument("--boot", type=float, help="Boot size in the chosen boot system.")
-    parser.add_argument("--skill", choices=SKILLS)
-    parser.add_argument("--style", choices=STYLES)
-    parser.add_argument("--place", help="Resort name, town, or city.")
-    parser.add_argument("--date", help="Ride date as YYYY-MM-DD. Defaults to today with flags.")
-    parser.add_argument("--resort", type=int, help="1-based match number when several resorts fit.")
+    rider = parser.add_argument_group("rider")
+    rider.add_argument("--units", choices=UNITS, help="imperial or metric")
+    rider.add_argument("--height", help="imperial: 5 10, or metric centimeters")
+    rider.add_argument("--weight", type=float, help="pounds or kilograms, matching --units")
+    rider.add_argument("--boot-system", choices=BOOT_SYSTEMS, help="us-mens, us-womens, or mondo")
+    rider.add_argument("--boot", type=float, help="boot size in the chosen boot system")
+    rider.add_argument("--skill", choices=SKILLS, help="beginner, intermediate, advanced, or expert")
+    rider.add_argument("--style", choices=STYLES, help="all-mountain, park, or powder")
+
+    trip = parser.add_argument_group("trip")
+    trip.add_argument("--place", help="resort name, town, or city")
+    trip.add_argument("--date", help="ride date as YYYY-MM-DD; defaults to today with --place")
+    trip.add_argument("--resort", type=int, help="match number when several resorts fit")
     return parser.parse_args(argv)
 
 
 def run(args: argparse.Namespace | None = None) -> None:
     args = args or parse_args([])
     print("Snowride")
-    if not _has_rider_flags(args):
-        print("Answer the prompts to get a board recommendation.\n")
+    if _needs_prompts(args):
+        print("Recommend a board from rider fit, resort, and weather.")
 
+    if _needs_rider_prompts(args):
+        print("\nRider")
     units = args.units or ask_choice("Units", UNITS)
     rider = rider_from_args(args, units)
+
+    if _needs_trip_prompts(args):
+        print("\nTrip")
     place = args.place or ask_text("Resort or location")
     ride_date = date_from_args(args)
 
@@ -56,7 +67,7 @@ def run(args: argparse.Namespace | None = None) -> None:
         raise ValueError(f"No ski resort found for '{place}'.")
     resort = choose_resort(resorts, choice=args.resort, interactive=args.place is None)
 
-    print("\nCollecting weather and snow conditions...")
+    print(f"\nLooking up {format_resort(resort, distance=False)}...")
     conditions = collect_conditions(resort, ride_date)
     result = recommend(rider, conditions.label)
     print_result(units, rider, conditions, result)
@@ -87,7 +98,7 @@ def rider_from_args(args: argparse.Namespace, units: str) -> Rider:
         "Boot size", lambda raw: parse_positive(raw, "boot size")
     )
     skill = args.skill or ask_choice("Skill", SKILLS)
-    style = args.style or ask_choice("Riding style", STYLES)
+    style = args.style or ask_choice("Style", STYLES)
     return Rider(
         height_cm=height_cm,
         weight_kg=weight_kg,
@@ -116,94 +127,92 @@ def choose_resort(
     if choice is not None:
         if not 1 <= choice <= len(resorts):
             raise ValueError(f"--resort must be from 1 to {len(resorts)}.")
-        resort = resorts[choice - 1]
-        print(f"Using resort: {format_resort(resort)}")
-        return resort
+        return resorts[choice - 1]
 
     if len(resorts) == 1 or not interactive:
-        resort = resorts[0]
-        print(f"Using resort: {format_resort(resort)}")
-        return resort
+        return resorts[0]
 
-    print("\nMatching resorts:")
+    print("\nResorts")
     for index, resort in enumerate(resorts, start=1):
         print(f"  {index}. {format_resort(resort)}")
 
     while True:
-        raw = ask_text("Choose a resort number", default="1")
+        raw = ask_text("Choice", default="1")
         if raw.isdigit() and 1 <= int(raw) <= len(resorts):
             return resorts[int(raw) - 1]
-        print(f"Enter a number from 1 to {len(resorts)}.")
+        print(f"  Enter a number from 1 to {len(resorts)}.")
 
 
-def _has_rider_flags(args: argparse.Namespace) -> bool:
-    return any(
-        value is not None
-        for value in (
-            args.units,
-            args.height,
-            args.weight,
-            args.boot,
-            args.skill,
-            args.style,
-            args.place,
-        )
-    )
-
-
-def print_result(units: str, rider: Rider, conditions, result) -> None:
+def print_result(
+    units: str,
+    rider: Rider,
+    conditions: Conditions,
+    result: Recommendation,
+) -> None:
     print()
-    location = conditions.place_name
-    if conditions.region:
-        location = f"{location}, {conditions.region}"
-    print(f"{location} — {conditions.date}")
-    print(f"Conditions: {conditions.label}")
-    print(
-        "Mid-mountain: "
-        f"{format_temp(conditions.temp_min_c, units)} to {format_temp(conditions.temp_max_c, units)}, "
-        f"{format_snow(conditions.snow_cm, units)} new snow, "
-        f"wind {format_wind(conditions.wind_kmh, units)}"
+    print(format_place(conditions))
+    print(conditions.date)
+
+    print("\nConditions")
+    print(f"  {conditions.label}")
+    print_row(
+        "Temp",
+        f"{format_temp(conditions.temp_min_c, units)} to {format_temp(conditions.temp_max_c, units)}",
     )
+    print_row("New snow", format_snow(conditions.snow_cm, units))
     if conditions.recent_snow_cm:
-        print(f"Recent snow: {format_snow(conditions.recent_snow_cm, units)}")
+        print_row("Recent", format_snow(conditions.recent_snow_cm, units))
     if conditions.depth_cm is not None:
-        print(f"Reported depth: {format_snow(conditions.depth_cm, units)}")
-    print(f"Sources: {', '.join(conditions.sources)}")
+        print_row("Depth", format_snow(conditions.depth_cm, units))
+    print_row("Wind", format_wind(conditions.wind_kmh, units))
     for note in conditions.notes:
-        print(f"Note: {note}")
+        print(f"  {note}")
 
-    print()
-    print(result.summary)
-    print(f"Rider: {format_rider(rider, units)}")
-    print()
-    for index, pick in enumerate(result.picks, start=1):
-        print(f"{index}. {pick.label}")
+    print("\nRider")
+    print(f"  {format_rider(rider, units)}")
+
+    print("\nRecommendation")
+    print(f"  {result.board_type}")
+    print(f"  {format_size_range(result)}")
+
+    print("\nBoards")
+    for index, board in enumerate(result.picks, start=1):
+        print(f"  {index}. {board.label}")
         print(
-            f"   {pick.length_cm} cm, waist {pick.waist_mm} mm, "
-            f"flex {pick.flex}/10, {pick.profile}, {pick.shape}"
+            f"     {board.waist_mm} mm waist, flex {board.flex}/10, "
+            f"{board.profile}, {board.shape}"
         )
-        print(f"   Why: {', '.join(pick.reasons[:3])}")
-    print("\nSize charts come from manufacturer specs. Try the board if you can.")
+        print(f"     {', '.join(board.reasons[:3])}")
+
+    print()
+    print_row("Sources", ", ".join(conditions.sources))
+    print("  Size charts follow manufacturer specs.")
 
 
-def ask_text(prompt: str, default: str | None = None) -> str:
-    suffix = f" [{default}]" if default else ""
+def print_row(label: str, value: str) -> None:
+    print(f"  {label:<{LABEL_WIDTH}} {value}")
+
+
+def ask_text(prompt: str, default: str | None = None, show_default: bool = True) -> str:
+    suffix = f" [{default}]" if default and show_default else ""
     while True:
-        value = input(f"{prompt}{suffix}: ").strip()
+        value = input(f"  {prompt}{suffix}: ").strip()
         if value:
             return value
         if default is not None:
             return default
-        print("Please enter a value.")
+        print("  Please enter a value.")
 
 
 def ask_choice(prompt: str, choices: tuple[str, ...], default: str | None = None) -> str:
-    label = "/".join(choices)
+    hint = "/".join(choices)
+    if default:
+        hint = f"{hint}, default {default}"
     while True:
-        value = ask_text(f"{prompt} [{label}]", default=default).lower()
+        value = ask_text(f"{prompt} [{hint}]", default=default, show_default=False).lower()
         if value in choices:
             return value
-        print(f"Choose one of: {label}")
+        print(f"  Choose one of: {'/'.join(choices)}")
 
 
 def ask_parsed(prompt: str, parser):
@@ -211,7 +220,7 @@ def ask_parsed(prompt: str, parser):
         try:
             return parser(ask_text(prompt))
         except ValueError as exc:
-            print(exc)
+            print(f"  {exc}")
 
 
 def ask_date() -> date:
@@ -221,7 +230,7 @@ def ask_date() -> date:
         try:
             return datetime.strptime(raw, "%Y-%m-%d").date()
         except ValueError:
-            print("Use YYYY-MM-DD.")
+            print("  Use YYYY-MM-DD.")
 
 
 def parse_height_ft_in(raw: str) -> float:
@@ -261,16 +270,23 @@ def to_mondo(size: float, system: str) -> float:
     raise ValueError(f"Unknown boot system: {system}")
 
 
-def format_resort(resort: dict) -> str:
+def format_resort(resort: dict, distance: bool = True) -> str:
     bits = [resort.get("name") or "Unknown resort"]
     place = ", ".join(
         part for part in (resort.get("state_province"), resort.get("country")) if part
     )
     if place:
         bits.append(place)
-    if resort.get("distance_km") is not None:
-        bits.append(f"{resort['distance_km']} km away")
-    return " — ".join(bits) if len(bits) > 1 else bits[0]
+    label = ", ".join(bits)
+    if distance and resort.get("distance_km") is not None:
+        return f"{label}  {resort['distance_km']} km"
+    return label
+
+
+def format_place(conditions: Conditions) -> str:
+    if conditions.region:
+        return f"{conditions.place_name}, {conditions.region}"
+    return conditions.place_name
 
 
 def format_rider(rider: Rider, units: str) -> str:
@@ -284,15 +300,21 @@ def format_rider(rider: Rider, units: str) -> str:
         height = f"{rider.height_cm:.0f} cm"
         weight = f"{rider.weight_kg:.0f} kg"
     return (
-        f"{height}, {weight}, mondo {rider.boot_mondo:.1f}, "
+        f"{height}, {weight}, boot {rider.boot_mondo:.1f} mondo, "
         f"{rider.skill}, {rider.style}"
     )
 
 
+def format_size_range(result: Recommendation) -> str:
+    if result.length_min_cm == result.length_max_cm:
+        return f"{result.length_min_cm} cm"
+    return f"{result.length_min_cm}–{result.length_max_cm} cm"
+
+
 def format_temp(celsius: float, units: str) -> str:
     if units == "imperial":
-        return f"{celsius * 9 / 5 + 32:.0f} F"
-    return f"{celsius:.1f} C"
+        return f"{celsius * 9 / 5 + 32:.0f}°F"
+    return f"{celsius:.1f}°C"
 
 
 def format_snow(cm: float, units: str) -> str:
@@ -305,3 +327,26 @@ def format_wind(kmh: float, units: str) -> str:
     if units == "imperial":
         return f"{kmh / 1.60934:.0f} mph"
     return f"{kmh:.0f} km/h"
+
+
+def _needs_prompts(args: argparse.Namespace) -> bool:
+    return _needs_rider_prompts(args) or _needs_trip_prompts(args)
+
+
+def _needs_rider_prompts(args: argparse.Namespace) -> bool:
+    return any(
+        value is None
+        for value in (
+            args.units,
+            args.height,
+            args.weight,
+            args.boot_system,
+            args.boot,
+            args.skill,
+            args.style,
+        )
+    )
+
+
+def _needs_trip_prompts(args: argparse.Namespace) -> bool:
+    return args.place is None

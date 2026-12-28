@@ -1,6 +1,16 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 
-from snowride.cli import parse_args, parse_height_ft_in, rider_from_args, to_mondo
+from snowride.cli import (
+    parse_args,
+    parse_height_ft_in,
+    print_result,
+    rider_from_args,
+    to_mondo,
+)
+from snowride.conditions import Conditions
+from snowride.recommend import Rider, recommend
 
 
 class CliParseTests(unittest.TestCase):
@@ -40,6 +50,39 @@ class CliParseTests(unittest.TestCase):
         self.assertEqual(rider.boot_mondo, 28.5)
         self.assertEqual(rider.skill, "intermediate")
         self.assertEqual(rider.style, "all-mountain")
+
+    def test_result_layout_groups_the_recommendation(self):
+        rider = Rider(
+            height_cm=177.8,
+            weight_kg=77.1,
+            boot_mondo=28.5,
+            skill="intermediate",
+            style="all-mountain",
+        )
+        conditions = Conditions(
+            place_name="Breckenridge",
+            region="CO, USA",
+            date="2026-12-25",
+            elevation_m=3500,
+            temp_min_c=-10,
+            temp_max_c=-2,
+            snow_cm=2,
+            recent_snow_cm=0,
+            wind_kmh=20,
+            sources=["Open-Meteo"],
+        )
+        result = recommend(rider, "groomers")
+        output = io.StringIO()
+        with redirect_stdout(output):
+            print_result("imperial", rider, conditions, result)
+        text = output.getvalue()
+        self.assertIn("Breckenridge, CO, USA", text)
+        self.assertIn("\nConditions\n", text)
+        self.assertIn("\nRider\n", text)
+        self.assertIn("\nRecommendation\n", text)
+        self.assertIn("\nBoards\n", text)
+        self.assertIn(result.picks[0].label, text)
+        self.assertNotIn(result.summary, text)
 
 
 if __name__ == "__main__":

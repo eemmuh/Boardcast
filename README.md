@@ -36,16 +36,12 @@ python3 -m snowride \
   --date 2026-12-21
 ```
 
-If several resorts match `--place`, add `--resort 2` to pick one. With no flags, the CLI asks for:
+If several resorts match `--place`, add `--resort 2` to pick one. With no flags, the CLI asks in two groups:
 
-- units: imperial or metric
-- height, weight, and boot size
-- skill: beginner, intermediate, advanced, expert
-- riding style: all-mountain, park, powder
-- resort or location
-- date
+- Rider: units, height, weight, boot size, skill, and riding style
+- Trip: resort or location, and date
 
-It then looks up the mountain, collects weather and snow conditions, and prints a board type, size range, and three named boards.
+It then looks up the mountain and prints conditions, the rider, a board type and size range, and three named boards.
 
 ## Data
 
